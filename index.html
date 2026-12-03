@@ -142,7 +142,21 @@ function next(n){
  document.getElementById('p'+n).classList.add('active');
  window.scrollTo(0,0);
 }
-const captions=[
+const photoFiles = [
+"IMG_20250402_002347_699.jpg",
+"IMG_20250427_000317_988.jpg",
+"IMG_20250430_000205_922.jpg",
+"IMG_20250516_224457_471.jpg",
+"IMG_20260321_172327_020.jpg",
+"IMG_20260321_172330_149.jpg",
+"IMG_20260401_211600_078.jpg",
+"IMG_20260401_211603_485.jpg",
+"IMG_20260401_212318_949.jpg",
+"IMG_20260401_212322_530.jpg",
+"Snapchat-1032158416.jpg",
+"Snapchat-565766135.jpg"
+];
+ const captions=[
 "A beautiful moment","A memory to treasure",
 "Little moments, big smiles","A day to remember",
 "Simply wonderful","A special memory",
@@ -155,7 +169,7 @@ captions.forEach((caption,i)=>{
  const card=document.createElement('div');
  card.className='polaroid';
  const img=document.createElement('img');
- img.src='photos/photo'+(i+1)+'.jpg';
+ img.src='photos/'+photoFiles[i];
  img.alt='Alisha memory '+(i+1);
  img.onerror=()=>{img.style.visibility='hidden'};
  const label=document.createElement('span');
