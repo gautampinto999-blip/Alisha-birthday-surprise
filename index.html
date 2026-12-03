@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alisha's Birthday Surprise</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#fff3f6;color:#563b43;
+ font-family:Georgia,serif;text-align:center;
+}
+.page{
+ display:none;min-height:100vh;padding:65px 20px 35px;
+ position:relative;overflow:hidden;
+}
+.page.active{display:flex;flex-direction:column;
+ align-items:center;justify-content:center}
+h1{font-size:clamp(32px,8vw,48px);margin:15px 0}
+h2{font-size:30px}
+p{line-height:1.8;max-width:540px}
+.small{font-size:13px;color:#bd8298}
+.heart{font-size:36px;color:#e94d85;margin:12px}
+button{
+ border:0;border-radius:30px;padding:14px 24px;
+ background:#e94d85;color:white;font-size:14px;
+ cursor:pointer;margin:10px;font-family:Arial;
+ box-shadow:0 5px 15px #e94d8533;
+}
+button:hover{transform:translateY(-2px)}
+.secondary{background:#fff;color:#c44e7c;border:1px solid #f1c3d2}
+.decor{position:absolute;color:#ed9db8;opacity:.65;font-size:25px}
+.d1{top:25px;left:25px}.d2{top:35px;right:30px}
+.d3{bottom:25px;left:30px}.d4{bottom:25px;right:30px}
+.gallery{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;width:100%;max-width:600px;margin:20px auto;
+}
+.polaroid{
+ background:white;padding:9px 9px 15px;
+ box-shadow:0 4px 14px #8d536022;
+ transform:rotate(-1deg);
+}
+.polaroid:nth-child(even){transform:rotate(1deg)}
+.polaroid img{
+ width:100%;height:145px;object-fit:cover;background:#f8dce5;
+}
+.polaroid span{display:block;font-size:12px;margin-top:8px}
+.note{
+ background:white;padding:18px;border-radius:15px;
+ margin:9px;max-width:440px;width:100%;
+ box-shadow:0 4px 15px #8d536018;
+}
+.cake{font-size:85px;margin:15px}
+.stars{font-size:25px;letter-spacing:10px;color:#d58aaa}
+.letter{
+ background:#fff;padding:28px 22px;border-radius:8px;
+ max-width:520px;box-shadow:0 5px 20px #8d536022;
+ line-height:2;text-align:left;
+}
+#confetti{position:fixed;inset:0;pointer-events:none}
+@media(min-width:600px){
+ .gallery{grid-template-columns:repeat(3,1fr)}
+ .polaroid img{height:170px}
+}
+</style>
+</head>
+<body>
+
+<div class="decor d1">♥</div>
+<div class="decor d2">✧</div>
+<div class="decor d3">♡</div>
+<div class="decor d4">✦</div>
+<canvas id="confetti"></canvas>
+
+<section class="page active" id="p1">
+ <div class="small">✧ HAPPY BIRTHDAY ✧</div>
+ <h1>To My Beautiful<br>Alisha</h1>
+ <p><i>A special day for someone truly special.</i></p>
+ <div class="heart">♥</div>
+ <p>Today is your special day, and I wanted to create something unique and beautiful just for you. A little celebration of you, your memories and all the happiness you deserve.</p>
+ <button onclick="next(2)">Explore Your Birthday Gift ♥</button>
+ <button class="secondary" onclick="celebrate()">✧ Celebrate!</button>
+</section>
+
+<section class="page" id="p2">
+ <div class="small">A COLLECTION OF SPECIAL MOMENTS</div>
+ <h1>Our Little Memories</h1>
+ <p>Every picture has a story. Here are twelve moments to make you smile.</p>
+ <div class="gallery" id="gallery"></div>
+ <button onclick="next(3)">Continue the Surprise →</button>
+</section>
+
+<section class="page" id="p3">
+ <div class="small">A FEW THINGS WORTH CELEBRATING</div>
+ <h1>Things I Love About You</h1>
+ <div class="note">Your beautiful smile that makes ordinary moments brighter.</div>
+ <div class="note">Your kindness and the wonderful person you are.</div>
+ <div class="note">The happiness and positive energy you bring.</div>
+ <div class="note">The little things that make you uniquely YOU.</div>
+ <p>Never forget how special you are.</p>
+ <button onclick="next(4)">One More Surprise →</button>
+</section>
+
+<section class="page" id="p4">
+ <div class="small">MAKE A WISH</div>
+ <h1>Blow Out The Candles</h1>
+ <div class="cake">🎂</div>
+ <p>Close your eyes, make your biggest wish and let this new year of life begin with happiness.</p>
+ <button onclick="celebrate();this.innerText='Wish Made! ✨'">Blow Out The Candles ✨</button>
+ <button class="secondary" onclick="next(5)">Continue →</button>
+</section>
+
+<section class="page" id="p5">
+ <div class="small">✧ A WISH FOR YOU ✧</div>
+ <h1>Wish Sent To The Universe</h1>
+ <div class="stars">✦ ✧ ★ ✧ ✦</div>
+ <p>May your dreams find their way to reality. May every new chapter bring you courage, laughter, wonderful opportunities and countless reasons to smile.</p>
+ <p>May the universe be kind to you, today and always.</p>
+ <button onclick="next(6)">One Last Thing ♥</button>
+</section>
+
+<section class="page" id="p6">
+ <div class="small">A LITTLE MESSAGE FROM MY HEART</div>
+ <h1>One Last Thing</h1>
+ <div class="letter">
+  Dear Alisha,<br><br>
+  I hope today reminds you of how wonderful and important you are. You deserve happiness, beautiful experiences and all the good things life has to offer.<br><br>
+  I feel lucky to have you in my life. Words may not always be enough to express how much I care about you, but I hope you always feel it.<br><br>
+  Keep smiling, keep dreaming and keep being yourself. I wish you a beautiful birthday and an amazing year ahead.<br><br>
+  With lots of love,<br>
+  Someone who cares about you ♥
+ </div>
+ <h2>Happy Birthday, Alisha! 🎂</h2>
+ <button onclick="celebrate()">Celebrate Again ✨</button>
+</section>
+
+<script>
+function next(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+ window.scrollTo(0,0);
+}
+const captions=[
+"A beautiful moment","A memory to treasure",
+"Little moments, big smiles","A day to remember",
+"Simply wonderful","A special memory",
+"Moments of happiness","A lovely day",
+"Always worth remembering","A smile to remember",
+"Another beautiful chapter","Forever a favourite"
+];
+const gallery=document.getElementById('gallery');
+captions.forEach((caption,i)=>{
+ const card=document.createElement('div');
+ card.className='polaroid';
+ const img=document.createElement('img');
+ img.src='photos/photo'+(i+1)+'.jpg';
+ img.alt='Alisha memory '+(i+1);
+ img.onerror=()=>{img.style.visibility='hidden'};
+ const label=document.createElement('span');
+ label.textContent=caption;
+ card.append(img,label);
+ gallery.append(card);
+});
+function celebrate(){
+ const canvas=document.getElementById('confetti');
+ const ctx=canvas.getContext('2d');
+ canvas.width=innerWidth;canvas.height=innerHeight;
+ let pieces=Array.from({length:100},()=>({
+ x:Math.random()*canvas.width,y:-Math.random()*canvas.height,
+ s:Math.random()*6+3,v:Math.random()*3+2
+ }));
+ let frame=0;
+ function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  pieces.forEach(p=>{
+   p.y+=p.v;p.x+=Math.sin(p.y/20);
+   ctx.fillStyle=['#e94d85','#f4b5ca','#d8a4b8','#f7d66b'][Math.floor(Math.random()*4)];
+   ctx.fillRect(p.x,p.y,p.s,p.s);
+  });
+  if(++frame<150)requestAnimationFrame(draw);
+  else ctx.clearRect(0,0,canvas.width,canvas.height);
+ }
+ draw();
+}
+</script>
+</body>
+  </html>
